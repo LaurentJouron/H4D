@@ -1,0 +1,3 @@
+Build = pyinstaller --onefile --windowed --add-data "galaxy.kv;." --add-data "menu.kv;." --add-data "fonts;fonts" --add-data "audio;audio" --hidden-import "kivy" --hidden-import "kivy.core.audio.audio_sdl2" --hidden-import "menu" --hidden-import "solar_system" --hidden-import "transforms" --hidden-import "user_actions" --name "FrenchTouch" main.py
+
+test_debug = .\dist\FrenchTouch.exe 2>&1 | Out-File -FilePath debug.txt; notepad debug.txt  

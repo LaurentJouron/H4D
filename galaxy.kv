@@ -1,0 +1,36 @@
+#:import menu menu
+#:import SolarSystemWidget solar_system
+
+MainWidget:
+
+<MainWidget>:
+    menu_widget: menu_widget
+    perspective_point_x: self.width/2
+    perspective_point_y: self.height * 0.75
+
+    canvas.before:
+        Color:
+            rgba: 0.004, 0, 0.086, 1  # Couleur #010016
+        Rectangle:
+            size: self.size
+            pos: self.pos
+
+    # Fond Galaxie
+    SolarSystemWidget:
+        size: root.size
+        pos: root.pos
+
+    # HUD Score Néon
+    Label:
+        text: root.score_txt
+        font_name: 'fonts/Orbitron-Bold.ttf'
+        font_size: dp(18)
+        color: 0, 0.898, 1, 1
+        outline_width: dp(1.5)
+        outline_color: 0, 0.898, 1, 0.3
+        size_hint: None, None
+        size: self.texture_size
+        pos_hint: {"x": 0.02, "top": 0.98}
+
+    MenuWidget:
+        id: menu_widget

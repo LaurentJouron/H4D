@@ -1,0 +1,50 @@
+<MenuWidget>:
+    canvas.before:
+        Color:
+            rgba: 0, 0, 0, 0.8 # Fond sombre transparent
+        Rectangle:
+            size: self.size
+            pos: self.pos
+
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(20)
+        spacing: dp(10)
+        
+        # TITRE (Style #menu-title)
+        Label:
+            text: root.parent.menu_title
+            font_name: 'fonts/Orbitron-Black.ttf'
+            font_size: dp(80)
+            color: 1, 1, 1, 1
+            outline_width: dp(2)
+            outline_color: 0, 0.6, 1, 0.6
+            size_hint_y: 0.6
+
+        # SOUS-TITRE (Style #menu-sub)
+        Label:
+            text: "F R E N C H   T O U C H"
+            font_name: 'fonts/Orbitron-Medium.ttf'
+            font_size: dp(14)
+            color: 1, 1, 1, 0.35
+            size_hint_y: 0.1
+
+        # BOUTON START (Style #menu-btn avec clip-path)
+        AnchorLayout:
+            anchor_x: 'center'
+            size_hint_y: 0.3
+            Button:
+                text: root.parent.menu_button_title
+                font_name: 'fonts/Orbitron-Bold.ttf'
+                font_size: dp(20)
+                size_hint: None, None
+                size: dp(220), dp(60)
+                background_color: 0, 0, 0, 0 # On cache le bouton par défaut
+                on_press: root.parent.on_menu_button_pressed()
+                
+                canvas.before:
+                    Color:
+                        rgba: 0, 0.898, 1, 0.7 # Bordure néon
+                    Line:
+                        width: 1.5
+                        points: [self.x+dp(15), self.y, self.right, self.y, self.right-dp(15), self.top, self.x, self.top, self.x+dp(15), self.y]
